@@ -34,37 +34,37 @@ Care is often split across siblings, partners and friends. Details end up scatte
   <tr>
     <td width="50%" align="center">
       <img src="https://github.com/user-attachments/assets/f495c90b-2bb0-411a-b6c2-2cd3f7902643" alt="Screenshot 1" width="100%"><br>
-      <sub>Caption 1</sub>
+     
     </td>
     <td width="50%" align="center">
       <img src="https://github.com/user-attachments/assets/3cc4aa14-04ea-41c2-8b52-84e3f9717c5d" alt="Screenshot 2" width="100%"><br>
-      <sub>Caption 2</sub>
+     
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="https://github.com/user-attachments/assets/b3d173eb-e727-4203-9544-e924b15a0a2f" alt="Screenshot 3" width="100%"><br>
-      <sub>Caption 3</sub>
+     
     </td>
     <td width="50%" align="center">
       <img src="https://github.com/user-attachments/assets/0b04059b-509d-4498-a2c7-c845a442bca3" alt="Screenshot 4" width="100%"><br>
-      <sub>Caption 4</sub>
+      
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="https://github.com/user-attachments/assets/da6f1d30-f8f6-45a7-8808-445d5da597f5" alt="Screenshot 5" width="100%"><br>
-      <sub>Caption 5</sub>
+     
     </td>
     <td width="50%" align="center">
       <img src="https://github.com/user-attachments/assets/89cf0990-cbcf-4855-9cac-6211f05754a8" alt="Screenshot 6" width="100%"><br>
-      <sub>Caption 6</sub>
+    
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="https://github.com/user-attachments/assets/0afb1ed4-b74a-4a91-9635-ebecfa97d3c7" alt="Screenshot 7" width="100%"><br>
-      <sub>Caption 7</sub>
+     
     </td>
     <td width="50%"></td>
   </tr>
