@@ -1,46 +1,94 @@
 # Kin
 
-Kin is a web app for families who share care. Create an account, start a family space, and invite relatives with a one-time code. Kin uses live Meko MCP calls for saved conversations, confirmed updates, and source retrieval. Use synthetic records with this prototype.
+**One shared memory for the people who care for someone together.**
 
-## Run locally
+Kin is a web app for families who share care. Instead of asking "What did the doctor say?" or "Who already called the clinic?", you ask Kin. It remembers what your family has told it and answers from your own records, with the sources shown.
 
-Use Node.js 24. Copy `.env.example` to `.env`, then set `MEKO_KEY_FILE` to the path of an API key file outside this repository and `MEKO_DATAPACK_ID` to the existing setup datapack. Kin uses that datapack for provisioning and creates a separate shared datapack for every new family.
+> Kin is a prototype. Please use **synthetic (made-up) information only**. Kin supports caregivers and does not replace medical advice. For health decisions, always consult a doctor or other clinician. In an emergency, call your local emergency number.
 
-```powershell
-npm start
-```
+---
 
-Open <http://127.0.0.1:3040>.
+## What Kin does
 
-## Try the family flow
+- **Remembers your care story.** Chats are saved, so past conversations can be found again.
+- **Shares it with the family.** An update from one person is available to every relative in the family space.
+- **Answers from your own history.** Ask a question and Kin responds using what your family has recorded, not generic web advice.
+- **Shows its sources.** Every answer can show the saved updates behind it.
+- **Asks before it saves.** Kin never stores an update as a confirmed fact until you choose **Save update**.
 
-1. Sign up and create a family space.
-2. Open **Family members** and create a one-time invite code. Share it with one person.
-3. Open another browser profile, create a second account, and join with the code.
-4. As the first member, type a synthetic update and press **Send**. Select **Save update** when prompted.
-5. As the second member, ask about the update. Open **View sources** for the saved update and **Search details** for Meko IDs and scores.
+## Why it's useful
 
-For the existing synthetic Rao example, set `KIN_ENABLE_DEMO=1` locally and open `/demo`. The demo route is disabled in production. Registered users have separate logins, and the server resolves the family datapack from membership. The Meko service credential stays on the server. Saved chats can trigger Meko's automatic extraction independently of Kin's explicit **Save update** flow.
+Care is often split across siblings, partners and friends. Details end up scattered across text threads and memory. Kin keeps them in one place, so the person who answers the phone at 9 pm has the same picture as the person who went to the last appointment.
 
-## Deploy for a synthetic pilot
+## How to use Kin
 
-### GitHub and Vercel
+1. **Create an account** and start a **family space**.
+2. **Invite a relative.** Open **Family members**, create a one-time invite code and share it with them. Each code works once.
+3. **Share an update.** Type a note, such as "Mom felt dizzy after the new tablet," and press **Send**. Choose **Save update** when Kin asks.
+4. **Ask a question.** A relative can ask about it later from their own account, such as "Has Mom had any reactions to the new tablet?"
+5. **Check the sources.** Select **View sources** to see the saved update behind the answer. **Search details** shows the technical record and relevance scores.
 
-1. Create an empty GitHub repository named `kin`. From this folder, run `git remote add origin <your-repository-url>`, then `git push -u origin main` after committing the source. Keep `.env`, SQLite files, and your Meko key file out of the repository.
-2. Create a Turso database for Kin’s accounts. Kin initializes the tables on first use. Local accounts stay in your local SQLite file unless you migrate it deliberately. Meko continues to store conversations and care context.
-3. In Vercel choose **Add New → Project**, import the GitHub repository, and use Node.js 24. The included Vercel configuration serves the site and API from a Node.js function.
-4. Configure the following Environment Variables before deploying.
+## Screenshots
 
-| Variable | Value |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/f495c90b-2bb0-411a-b6c2-2cd3f7902643" alt="Screenshot 1" width="100%"><br>
+      <sub>Caption 1</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/3cc4aa14-04ea-41c2-8b52-84e3f9717c5d" alt="Screenshot 2" width="100%"><br>
+      <sub>Caption 2</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/b3d173eb-e727-4203-9544-e924b15a0a2f" alt="Screenshot 3" width="100%"><br>
+      <sub>Caption 3</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/0b04059b-509d-4498-a2c7-c845a442bca3" alt="Screenshot 4" width="100%"><br>
+      <sub>Caption 4</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/da6f1d30-f8f6-45a7-8808-445d5da597f5" alt="Screenshot 5" width="100%"><br>
+      <sub>Caption 5</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/89cf0990-cbcf-4855-9cac-6211f05754a8" alt="Screenshot 6" width="100%"><br>
+      <sub>Caption 6</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/0afb1ed4-b74a-4a91-9635-ebecfa97d3c7" alt="Screenshot 7" width="100%"><br>
+      <sub>Caption 7</sub>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+## Your privacy
+
+- Each family has its own separate, shared space.
+- Only members who joined with an invite code can see it.
+- Please enter synthetic information only while Kin is a prototype.
+- The Terms and Privacy pages are drafts and are still being reviewed.
+
+## What works today, and what's coming
+
+| Available now | Coming next |
 | --- | --- |
-| `MEKO_API_KEY` | The Meko API key value, entered in Vercel |
-| `MEKO_DATAPACK_ID` | The setup datapack ID from your Meko workspace |
-| `TURSO_DATABASE_URL` | Your Turso database URL |
-| `TURSO_AUTH_TOKEN` | A Turso auth token with database write access |
-| `KIN_SIGNING_SECRET` | A stable random secret. Generate with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` |
+| Accounts and family spaces | Email verification and account recovery |
+| One-time invite codes | Private notes for each member |
+| Saved conversations | Document upload (discharge summaries, prescriptions) |
+| Confirmed updates | Conflict detection when two people log different facts |
+| Answers with sources | Versioned weekly digests |
+| | Structured schedules for medications and appointments |
+| | Published benchmark results |
 
-5. Deploy, then open the HTTPS URL and test a synthetic signup, family creation, one-time invite, and saved update from two browsers. Use the same signing secret across function instances so another instance can accept a pending **Save update** prompt.
+## Powered by Meko
 
-Vercel uses Turso for accounts, sessions, and invitations because function filesystems are ephemeral. On a persistent Node.js host, local SQLite remains supported with a writable `KIN_DB_PATH`. That setup uses one app instance, HTTPS, and a reverse proxy with ingress limits.
-
-See [Architecture](docs/ARCHITECTURE.md) for the full design and [Demo outline](docs/DEMO.md) for the target submission video. The current release uses rule-based routing and source excerpts. Email verification, account recovery, private member notes, document upload, structured SQL, conflicts, versioned digests, and the benchmark remain pending. The Terms and Privacy pages are drafts for review.
+Kin runs on the [Meko](https://mekodata.ai/) context engine (built on YugabyteDB). Meko stores your family's conversations and confirmed updates and retrieves the right pieces when you ask a question. Kin was built for the ContextCon "Remember Everything" hackathon.
